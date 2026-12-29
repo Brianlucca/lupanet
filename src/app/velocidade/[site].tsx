@@ -1,5 +1,6 @@
+import Wifi from '@wifi';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
@@ -34,6 +35,12 @@ export default function Site() {
   const site = sites.find((s) => s.id === id);
   const [falhou, setFalhou] = useState(false);
   const { web, leitura, pedir, receber, salvar, cancelar } = useSalvarVelocidade(site);
+  useEffect(
+    () => () => {
+      Wifi.clearWebData?.().catch(() => {});
+    },
+    [],
+  );
   return (
     <View className="flex-1 bg-fundo" style={{ paddingBottom: bottom }}>
       <Stack.Screen options={{ title: site?.nome ?? 'Velocidade', headerRight: () => <Fechar /> }} />
