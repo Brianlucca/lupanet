@@ -1,6 +1,7 @@
 package expo.modules.wifi
 
 import expo.modules.kotlin.functions.Coroutine
+import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +16,15 @@ class WifiModule : Module() {
 
   override fun definition() = ModuleDefinition {
     Name("Wifi")
+
+    OnCreate {
+      appContext.reactContext?.let { WebCleaner.purgeLeftovers(it.applicationContext) }
+    }
+
+    AsyncFunction("clearWebData") {
+      appContext.reactContext?.let { WebCleaner.clear(it.applicationContext) }
+      Unit
+    }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("getStatus") Coroutine { ->
       withContext(Dispatchers.IO) { env.status() }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 
-import { useWifi } from '@/hooks/WifiProvider';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
 import { qrProtection, wifiQrPayload, type QrProtection } from '@/lib/wifiQr';
 import { Botao } from '@/ui/Botao';
 import { Campo } from '@/ui/Campo';

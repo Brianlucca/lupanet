@@ -1,16 +1,17 @@
+import Wifi from '@wifi';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
-import { useSalvarVelocidade } from '@/hooks/useSalvarVelocidade';
-import { loadScripts } from '@/lib/speedScripts';
+import { useSalvarVelocidade } from '@/features/velocidade/hooks/useSalvarVelocidade';
+import { loadScripts } from '@/features/velocidade/lib/speedScripts';
+import { FormVelocidade } from '@/features/velocidade/ui/FormVelocidade';
+import { sites } from '@/features/velocidade/ui/sitesVelocidade';
 import { Botao } from '@/ui/Botao';
 import { Estado } from '@/ui/Estado';
-import { FormVelocidade } from '@/ui/FormVelocidade';
 import { Icone } from '@/ui/Icone';
-import { sites } from '@/ui/sitesVelocidade';
 
 const permitido = ({ url }: { url: string }) => url.startsWith('https://') || url === 'about:blank';
 
@@ -34,6 +35,12 @@ export default function Site() {
   const site = sites.find((s) => s.id === id);
   const [falhou, setFalhou] = useState(false);
   const { web, leitura, pedir, receber, salvar, cancelar } = useSalvarVelocidade(site);
+  useEffect(
+    () => () => {
+      Wifi.clearWebData?.().catch(() => {});
+    },
+    [],
+  );
   return (
     <View className="flex-1 bg-fundo" style={{ paddingBottom: bottom }}>
       <Stack.Screen options={{ title: site?.nome ?? 'Velocidade', headerRight: () => <Fechar /> }} />

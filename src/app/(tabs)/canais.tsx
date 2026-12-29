@@ -1,7 +1,11 @@
 import { useState } from 'react';
 
-import { useScanInicial } from '@/hooks/useScanInicial';
-import { useWifi } from '@/hooks/WifiProvider';
+import { GraficoCanais } from '@/features/canais/ui/GraficoCanais';
+import { Interferencia } from '@/features/canais/ui/Interferencia';
+import { ListaRedes } from '@/features/canais/ui/ListaRedes';
+import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { BAND_LABEL, bandOf, bestBand, bestChannel } from '@/lib/channels';
 import type { Band, WifiStatus } from '@/types';
 import { Aviso } from '@/ui/Aviso';
@@ -9,10 +13,6 @@ import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
 import { Esqueleto } from '@/ui/Esqueleto';
 import { contarRedes } from '@/ui/formato';
-import { GraficoCanais } from '@/ui/GraficoCanais';
-import { Interferencia } from '@/ui/Interferencia';
-import { ListaRedes } from '@/ui/ListaRedes';
-import { Requisitos } from '@/ui/Requisitos';
 import { Segmentado } from '@/ui/Segmentado';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';

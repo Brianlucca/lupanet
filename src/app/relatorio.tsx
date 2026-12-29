@@ -1,7 +1,7 @@
 import { wifiDisponivel } from '@wifi';
 
-import { useRelatorio } from '@/hooks/useRelatorio';
-import { useScanInicial } from '@/hooks/useScanInicial';
+import { useRelatorio } from '@/features/relatorio/hooks/useRelatorio';
+import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
 import { Aviso } from '@/ui/Aviso';
 import { Botao } from '@/ui/Botao';
 import { Tela } from '@/ui/Tela';

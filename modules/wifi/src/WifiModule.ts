@@ -16,6 +16,7 @@ declare class WifiModule extends NativeModule {
   ping(host: string, count: number, timeoutMs: number): Promise<PingResult>;
   dnsQuery(server: string, domain: string, timeoutMs: number): Promise<DnsResult>;
   discoverDevices(timeoutMs: number): Promise<Device[]>;
+  clearWebData(): Promise<void>;
 }
 
 const nativo = requireOptionalNativeModule<WifiModule>('Wifi');
@@ -29,6 +30,7 @@ const ausente = {
   ping: recusar,
   dnsQuery: recusar,
   discoverDevices: recusar,
+  clearWebData: () => Promise.resolve(),
 };
 
 export const wifiDisponivel = nativo !== null;

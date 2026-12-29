@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useWifi } from '@/hooks/WifiProvider';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
 
 import { Aviso } from './Aviso';
 import { Logo } from './Marca';

@@ -2,9 +2,7 @@ import type { Connection, Network, WifiStatus } from '../types';
 import { bandOf, bestBand, bestChannel, channelLoad, channelOf } from './channels';
 import { compareSamples } from './compare';
 import { pingStats, pingVerdict } from './ping';
-import { reportHtml } from './report';
-import { score } from './score';
-import { securityIssues, verifiedIssues } from './security';
+import { securityIssues } from './security';
 import { detectDrops, signalLevel } from './signal';
 import { canHandle } from './usage';
 import { qrProtection, wifiQrPayload } from './wifiQr';
@@ -119,13 +117,6 @@ test('proteção do QR segue a rede atual', () => {
   ]);
 });
 
-test('nota e dicas', () => {
-  expect(score({ conn, networks: [] })).toEqual({ value: 100, tips: [] });
-  const bad = score({ conn: { ...conn, rssi: -85, security: 'open' }, networks: [] });
-  expect(bad.value).toBe(30);
-  expect(bad.tips.map((t) => t.id)).toEqual(['sinal', 'seguranca']);
-});
-
 test('problemas de segurança', () => {
   expect(securityIssues(conn, [])).toEqual([]);
   const networks = [network({ bssid: 'aa', wps: true }), network({ ssid: 'Casa', security: 'open' })];
@@ -142,28 +133,4 @@ test('antes e depois', () => {
 test('QR do Wi-Fi escapa caracteres', () => {
   expect(wifiQrPayload('a;b', 'c:d', 'wpa2')).toBe('WIFI:T:WPA;S:a\\;b;P:c\\:d;;');
   expect(wifiQrPayload('livre', '', 'open')).toBe('WIFI:T:nopass;S:livre;;');
-});
-
-test('relatório escapa dados do usuário', () => {
-  const html = reportHtml({
-    generatedAt: 0,
-    conn: { ...conn, ssid: '<script>' },
-    score: null,
-    securityIssues: [],
-    rooms: [],
-    history: [],
-    speedTests: [],
-  });
-  expect(html).toContain('&lt;script&gt;');
-  expect(html).not.toContain('<script>');
-});
-
-test('segurança sem verificação não vira resultado limpo', () => {
-  const own = [network({ bssid: 'aa', ssid: 'Casa' })];
-  expect(verifiedIssues(conn, own)).toEqual([]);
-  expect(verifiedIssues(conn, [])).toBeNull();
-  expect(verifiedIssues({ ...conn, security: 'unknown' }, own)).toBeNull();
-  const data = { generatedAt: 0, conn, score: null, securityIssues: null, rooms: [], history: [], speedTests: [] };
-  expect(reportHtml(data)).toContain('Segurança não verificada.');
-  expect(reportHtml(data)).not.toContain('Nenhum problema');
 });

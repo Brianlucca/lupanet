@@ -1,24 +1,24 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { useScan } from '@/hooks/ScanProvider';
-import { useNota } from '@/hooks/useNota';
+import { AvisoAtualizacao } from '@/features/atualizacao/ui/AvisoAtualizacao';
+import { useNota } from '@/features/nota/hooks/useNota';
+import { score } from '@/features/nota/lib/score';
+import { AnelNota } from '@/features/nota/ui/AnelNota';
+import { Dica } from '@/features/nota/ui/Dica';
+import { useScan } from '@/features/wifi/hooks/ScanProvider';
+import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { HOST_INTERNET, usePing } from '@/hooks/usePing';
-import { useScanInicial } from '@/hooks/useScanInicial';
-import { useWifi } from '@/hooks/WifiProvider';
-import { score } from '@/lib/score';
 import { addHistory } from '@/storage/history';
-import { AnelNota } from '@/ui/AnelNota';
 import { Aviso } from '@/ui/Aviso';
-import { AvisoAtualizacao } from '@/ui/AvisoAtualizacao';
 import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
-import { Dica } from '@/ui/Dica';
 import { Esqueleto } from '@/ui/Esqueleto';
 import { horaMinuto, nomeRede } from '@/ui/formato';
 import { ItemLista } from '@/ui/ItemLista';
 import { qualidadeSinal } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

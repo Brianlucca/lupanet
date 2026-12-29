@@ -2,10 +2,12 @@ import '../global.css';
 
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { ScanProvider } from '@/hooks/ScanProvider';
-import { WifiProvider } from '@/hooks/WifiProvider';
+import { limparPdfs } from '@/features/relatorio/storage/pdfs';
+import { ScanProvider } from '@/features/wifi/hooks/ScanProvider';
+import { WifiProvider } from '@/features/wifi/hooks/WifiProvider';
 import { Abertura } from '@/ui/Abertura';
 import { useCores } from '@/ui/cores';
 
@@ -30,6 +32,7 @@ export default function Raiz() {
   const escuro = useColorScheme() !== 'light';
   const cores = useCores();
   const base = escuro ? DarkTheme : DefaultTheme;
+  useEffect(limparPdfs, []);
   const tema = {
     ...base,
     colors: {

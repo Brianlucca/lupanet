@@ -1,4 +1,5 @@
-import { cleanName } from '../lib/speed';
+import { cleanName } from '@/features/velocidade/lib/speed';
+
 import type { SpeedTest } from '../types';
 import { MAX_SPEED_TESTS } from './limits';
 import { createId, read, update } from './store';
