@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fundo: 245 247 250;
+  --superficie: 255 255 255;
+  --borda: 217 223 232;
+  --texto: 16 23 36;
+  --texto-suave: 78 90 110;
+  --primaria: 11 99 206;
+  --sobre-primaria: 255 255 255;
+  --bom: 15 122 67;
+  --medio: 138 90 0;
+  --ruim: 192 48 59;
+  --serie-1: 11 99 206;
+  --serie-2: 180 83 10;
+  --serie-3: 122 61 184;
+  --serie-4: 15 122 108;
+  --serie-5: 176 42 107;
+  --serie-6: 91 107 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: 11 16 24;
+    --superficie: 20 27 38;
+    --borda: 39 49 67;
+    --texto: 237 241 247;
+    --texto-suave: 154 166 186;
+    --primaria: 90 169 255;
+    --sobre-primaria: 6 18 31;
+    --bom: 61 214 140;
+    --medio: 245 185 66;
+    --ruim: 255 122 128;
+    --serie-1: 90 169 255;
+    --serie-2: 255 159 90;
+    --serie-3: 190 150 255;
+    --serie-4: 79 209 190;
+    --serie-5: 255 130 186;
+    --serie-6: 188 210 70;
+  }
+}
