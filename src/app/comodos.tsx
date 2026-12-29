@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { useGuardado } from '@/hooks/useGuardado';
-import { useWifi } from '@/hooks/WifiProvider';
 import { findRoom, listRooms, removeRoom, saveRoom } from '@/storage/rooms';
 import type { Room } from '@/types';
 import { Aviso } from '@/ui/Aviso';
@@ -13,7 +14,6 @@ import { Esqueleto } from '@/ui/Esqueleto';
 import { Estado } from '@/ui/Estado';
 import { dataHora } from '@/ui/formato';
 import { qualidadeSinal } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Selo } from '@/ui/Selo';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';

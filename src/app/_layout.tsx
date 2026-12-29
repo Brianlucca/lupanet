@@ -5,9 +5,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { ScanProvider } from '@/hooks/ScanProvider';
-import { WifiProvider } from '@/hooks/WifiProvider';
-import { limparPdfs } from '@/storage/pdfs';
+import { limparPdfs } from '@/features/relatorio/storage/pdfs';
+import { ScanProvider } from '@/features/wifi/hooks/ScanProvider';
+import { WifiProvider } from '@/features/wifi/hooks/WifiProvider';
 import { Abertura } from '@/ui/Abertura';
 import { useCores } from '@/ui/cores';
 

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { HOST_INTERNET, usePing } from '@/hooks/usePing';
-import { useWifi } from '@/hooks/WifiProvider';
 import { pingVerdict } from '@/lib/ping';
 import { Aviso } from '@/ui/Aviso';
 import { Botao } from '@/ui/Botao';
@@ -10,7 +11,6 @@ import { Esqueleto } from '@/ui/Esqueleto';
 import { milissegundos } from '@/ui/formato';
 import { GraficoLinha } from '@/ui/GraficoLinha';
 import type { Qualidade } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Segmentado } from '@/ui/Segmentado';
 import { Selo } from '@/ui/Selo';
 import { Tela } from '@/ui/Tela';

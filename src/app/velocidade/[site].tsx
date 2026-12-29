@@ -5,13 +5,13 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
-import { useSalvarVelocidade } from '@/hooks/useSalvarVelocidade';
-import { loadScripts } from '@/lib/speedScripts';
+import { useSalvarVelocidade } from '@/features/velocidade/hooks/useSalvarVelocidade';
+import { loadScripts } from '@/features/velocidade/lib/speedScripts';
+import { FormVelocidade } from '@/features/velocidade/ui/FormVelocidade';
+import { sites } from '@/features/velocidade/ui/sitesVelocidade';
 import { Botao } from '@/ui/Botao';
 import { Estado } from '@/ui/Estado';
-import { FormVelocidade } from '@/ui/FormVelocidade';
 import { Icone } from '@/ui/Icone';
-import { sites } from '@/ui/sitesVelocidade';
 
 const permitido = ({ url }: { url: string }) => url.startsWith('https://') || url === 'about:blank';
 
