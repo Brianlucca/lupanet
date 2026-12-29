@@ -45,6 +45,17 @@ class WifiModule : Module() {
       }
     }
 
+    AsyncFunction("resolve") Coroutine { host: String ->
+      withContext(Dispatchers.IO) { Tracer(env.wifiBypass()).resolve(host) }
+    }
+
+    AsyncFunction("traceHop") Coroutine { ip: String, ttl: Int, timeoutMs: Int ->
+      withContext(Dispatchers.IO) {
+        env.requireWifiNetwork()
+        Tracer(env.wifiBypass()).hop(ip, ttl.coerceIn(1, 30), timeoutMs.coerceIn(500, 5_000))
+      }
+    }
+
     AsyncFunction("dnsQuery") Coroutine { server: String, domain: String, timeoutMs: Int ->
       withContext(Dispatchers.IO) {
         env.requireWifiNetwork()
