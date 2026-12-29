@@ -6,6 +6,7 @@ import { useNota } from '@/features/nota/hooks/useNota';
 import { score } from '@/features/nota/lib/score';
 import { AnelNota } from '@/features/nota/ui/AnelNota';
 import { Dica } from '@/features/nota/ui/Dica';
+import { QuadroServicos } from '@/features/servicos/ui/QuadroServicos';
 import { useScan } from '@/features/wifi/hooks/ScanProvider';
 import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
 import { useWifi } from '@/features/wifi/hooks/WifiProvider';
@@ -107,19 +108,21 @@ function Resumo() {
       {erro && <Aviso texto="Não deu para buscar as redes, então a nota pode faltar. Tente de novo." />}
       {verificacao && !nota && !erro && <Esqueleto linhas={2} />}
       {verificacao && nota?.tips[0] && <Dica dica={nota.tips[0]} />}
-      <Atalhos />
     </>
   );
 }
 
 export default function Inicio() {
   useScanInicial();
+  const { connection } = useWifi();
   return (
     <Tela titulo="LupaNet" marca>
       <AvisoAtualizacao />
       <Requisitos>
         <Resumo />
       </Requisitos>
+      <QuadroServicos />
+      {connection && <Atalhos />}
     </Tela>
   );
 }
