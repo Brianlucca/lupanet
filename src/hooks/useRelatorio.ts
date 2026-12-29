@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { reportHtml } from '@/lib/report';
 import { verifiedIssues } from '@/lib/security';
 import { listHistory } from '@/storage/history';
+import { limparPdfs } from '@/storage/pdfs';
 import { listRooms } from '@/storage/rooms';
 import { listSpeedTests } from '@/storage/speed';
 
@@ -37,6 +38,7 @@ export function useRelatorio() {
         history,
         speedTests,
       });
+      limparPdfs();
       const { uri } = await Print.printToFileAsync({ html });
       await Sharing.shareAsync(uri, { mimeType: 'application/pdf' });
     } catch {
