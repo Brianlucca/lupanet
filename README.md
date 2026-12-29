@@ -28,6 +28,15 @@ Sem conta. Histórico e medições ficam só no aparelho. Para avisar de versão
 
 O app compara a própria versão com a tag da última release (`vX.Y.Z`) e baixa o asset `lupanet.apk`. O Android pede permissão para instalar apps dessa origem e só atualiza com APK assinado com a mesma chave. Cada release precisa subir `version` e `versionCode` no `app.json`. Também dá para buscar em Mais > Sobre e privacidade > Procurar atualização.
 
+## Estrutura
+
+- `src/app`: rotas (expo-router).
+- `src/features/<funcionalidade>`: velocidade, wifi, canais, nota, relatorio e atualizacao, cada uma com `hooks`, `lib`, `ui` ou `storage`.
+- `src/ui`, `src/lib`, `src/hooks`, `src/storage`, `src/types`: o que é compartilhado.
+- `modules/wifi`: módulo nativo Android.
+
+Entre pastas os imports usam `@/`; na mesma pasta, `./`. Testes ficam ao lado do código.
+
 ## Desenvolvimento
 
 ```
