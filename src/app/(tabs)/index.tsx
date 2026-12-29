@@ -10,6 +10,7 @@ import { score } from '@/lib/score';
 import { addHistory } from '@/storage/history';
 import { AnelNota } from '@/ui/AnelNota';
 import { Aviso } from '@/ui/Aviso';
+import { AvisoAtualizacao } from '@/ui/AvisoAtualizacao';
 import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
 import { Dica } from '@/ui/Dica';
@@ -115,6 +116,7 @@ export default function Inicio() {
   useScanInicial();
   return (
     <Tela titulo="LupaNet" marca>
+      <AvisoAtualizacao />
       <Requisitos>
         <Resumo />
       </Requisitos>
