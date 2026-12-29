@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 
 import { Cartao } from '@/ui/Cartao';
 import { Logo } from '@/ui/Marca';
+import { ProcurarAtualizacao } from '@/ui/ProcurarAtualizacao';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 
@@ -12,6 +13,7 @@ export default function Sobre() {
         <Logo tamanho={64} />
         <Texto>Diagnóstico de Wi-Fi para entender por que a internet está ruim em casa.</Texto>
         <Texto tipo="apoio">{`Versão ${Constants.expoConfig?.version ?? ''}`}</Texto>
+        <ProcurarAtualizacao />
       </Cartao>
       <Cartao titulo="Privacidade">
         <Texto>Sem conta e sem coleta: histórico, cômodos e medições ficam só neste aparelho.</Texto>
@@ -19,6 +21,10 @@ export default function Sobre() {
         <Texto>
           Os testes de ping e DNS falam com servidores na internet, inclusive a checagem automática de conexão. Os sites de
           velocidade são de terceiros e seguem as próprias políticas.
+        </Texto>
+        <Texto>
+          Para avisar de versão nova, o app consulta o GitHub ao abrir e quando você pede. O GitHub vê o seu endereço IP;
+          nenhuma medição é enviada.
         </Texto>
       </Cartao>
       <Cartao titulo="O que o Android limita">
