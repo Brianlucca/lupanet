@@ -1,12 +1,12 @@
-import { useNota } from '@/hooks/useNota';
-import { useWifi } from '@/hooks/WifiProvider';
-import { useScanInicial } from '@/hooks/useScanInicial';
-import { AnelNota } from '@/ui/AnelNota';
+import { useNota } from '@/features/nota/hooks/useNota';
+import { AnelNota } from '@/features/nota/ui/AnelNota';
+import { Dica } from '@/features/nota/ui/Dica';
+import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { Aviso } from '@/ui/Aviso';
 import { Cartao } from '@/ui/Cartao';
-import { Dica } from '@/ui/Dica';
 import { Esqueleto } from '@/ui/Esqueleto';
-import { Requisitos } from '@/ui/Requisitos';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

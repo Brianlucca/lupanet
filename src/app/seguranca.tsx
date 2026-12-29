@@ -1,12 +1,12 @@
-import { useScanInicial } from '@/hooks/useScanInicial';
-import { useWifi } from '@/hooks/WifiProvider';
+import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { verifiedIssues } from '@/lib/security';
 import { Aviso } from '@/ui/Aviso';
 import { Cartao } from '@/ui/Cartao';
 import { Esqueleto } from '@/ui/Esqueleto';
 import { nomeRede, nomeSeguranca } from '@/ui/formato';
 import type { Qualidade } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Selo } from '@/ui/Selo';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';

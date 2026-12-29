@@ -1,7 +1,8 @@
 import Wifi from '@wifi';
 import { useState } from 'react';
 
-import { useWifi } from '@/hooks/WifiProvider';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import type { DnsResult } from '@/types';
 import { Aviso } from '@/ui/Aviso';
 import { Botao } from '@/ui/Botao';
@@ -9,7 +10,6 @@ import { Cartao } from '@/ui/Cartao';
 import { Esqueleto } from '@/ui/Esqueleto';
 import { milissegundos } from '@/ui/formato';
 import { ItemLista } from '@/ui/ItemLista';
-import { Requisitos } from '@/ui/Requisitos';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

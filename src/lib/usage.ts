@@ -1,5 +1,6 @@
+import type { SpeedValues } from '@/features/velocidade/lib/speed';
+
 import type { Connection, PingStats, UseCase, UseVerdict, Verdict } from '../types';
-import type { SpeedValues } from './speed';
 
 type Metric = 'rssi' | 'mbps' | 'down' | 'up' | 'avg' | 'jitter' | 'lossPct';
 type Limits = Partial<Record<Metric, [sim: number, talvez: number]>>;

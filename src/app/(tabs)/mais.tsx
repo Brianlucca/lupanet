@@ -2,7 +2,7 @@ import { wifiDisponivel } from '@wifi';
 import { useRouter } from 'expo-router';
 import { Alert, Linking } from 'react-native';
 
-import { useWifi } from '@/hooks/WifiProvider';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
 import { ItemLista } from '@/ui/ItemLista';
 import { Tela } from '@/ui/Tela';
 

@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
 
+import { ListaVelocidade } from '@/features/velocidade/ui/ListaVelocidade';
+import { sites } from '@/features/velocidade/ui/sitesVelocidade';
 import { useGuardado } from '@/hooks/useGuardado';
 import { listSpeedTests } from '@/storage/speed';
 import { Aviso } from '@/ui/Aviso';
 import { ItemLista } from '@/ui/ItemLista';
-import { ListaVelocidade } from '@/ui/ListaVelocidade';
-import { sites } from '@/ui/sitesVelocidade';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

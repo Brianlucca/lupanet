@@ -1,6 +1,6 @@
 import type { Band, Connection, Network } from '../../modules/wifi/src/Wifi.types';
 
-import type { SpeedValues } from '../lib/speed';
+import type { SpeedValues } from '@/features/velocidade/lib/speed';
 
 export type * from '../../modules/wifi/src/Wifi.types';
 

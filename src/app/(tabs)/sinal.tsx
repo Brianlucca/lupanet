@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 
-import { useWifi } from '@/hooks/WifiProvider';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { BAND_LABEL, bandOf, channelOf } from '@/lib/channels';
 import { detectDrops } from '@/lib/signal';
 import { Botao } from '@/ui/Botao';
@@ -9,7 +10,6 @@ import { nomeRede } from '@/ui/formato';
 import { GraficoLinha } from '@/ui/GraficoLinha';
 import { ItemLista } from '@/ui/ItemLista';
 import { LeituraSinal } from '@/ui/LeituraSinal';
-import { Requisitos } from '@/ui/Requisitos';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
 
+import { formatNumber } from '@/features/velocidade/lib/speed';
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { useGuardado } from '@/hooks/useGuardado';
 import { HOST_INTERNET, usePing } from '@/hooks/usePing';
-import { useWifi } from '@/hooks/WifiProvider';
-import { formatNumber } from '@/lib/speed';
 import { canHandle } from '@/lib/usage';
 import { listSpeedTests } from '@/storage/speed';
 import type { UseCase, Verdict } from '@/types';
@@ -12,7 +13,6 @@ import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
 import { dataHora } from '@/ui/formato';
 import type { Qualidade } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Selo } from '@/ui/Selo';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';

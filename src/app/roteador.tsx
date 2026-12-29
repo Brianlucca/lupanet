@@ -1,6 +1,7 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { Alert } from 'react-native';
 
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import { useGuardado } from '@/hooks/useGuardado';
 import { AMOSTRAS, useMedicaoRoteador } from '@/hooks/useMedicaoRoteador';
 import { averageRssi, compareSamples } from '@/lib/compare';
@@ -11,7 +12,6 @@ import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
 import { Esqueleto } from '@/ui/Esqueleto';
 import type { Qualidade } from '@/ui/qualidade';
-import { Requisitos } from '@/ui/Requisitos';
 import { Selo } from '@/ui/Selo';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';

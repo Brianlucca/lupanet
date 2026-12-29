@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { useWifi } from '@/features/wifi/hooks/WifiProvider';
 import { clearRouterTest, saveRouterSamples } from '@/storage/router';
 import type { RouterSlot, SignalSample } from '@/types';
-
-import { useWifi } from './WifiProvider';
 
 export const AMOSTRAS = 20;
 

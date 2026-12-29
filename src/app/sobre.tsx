@@ -1,8 +1,8 @@
 import Constants from 'expo-constants';
 
+import { ProcurarAtualizacao } from '@/features/atualizacao/ui/ProcurarAtualizacao';
 import { Cartao } from '@/ui/Cartao';
 import { Logo } from '@/ui/Marca';
-import { ProcurarAtualizacao } from '@/ui/ProcurarAtualizacao';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

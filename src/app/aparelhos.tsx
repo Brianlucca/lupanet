@@ -1,13 +1,13 @@
 import Wifi from '@wifi';
 import { useState } from 'react';
 
+import { Requisitos } from '@/features/wifi/ui/Requisitos';
 import type { Device } from '@/types';
 import { Aviso } from '@/ui/Aviso';
 import { Botao } from '@/ui/Botao';
 import { Cartao } from '@/ui/Cartao';
 import { Esqueleto } from '@/ui/Esqueleto';
 import { ItemLista } from '@/ui/ItemLista';
-import { Requisitos } from '@/ui/Requisitos';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 

@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 
+import { GraficosVelocidade } from '@/features/velocidade/ui/GraficosVelocidade';
+import { ListaVelocidade } from '@/features/velocidade/ui/ListaVelocidade';
 import { useGuardado } from '@/hooks/useGuardado';
 import { clearHistory, listHistory } from '@/storage/history';
 import { listSpeedTests } from '@/storage/speed';
@@ -13,11 +15,9 @@ import { Esqueleto } from '@/ui/Esqueleto';
 import { Estado } from '@/ui/Estado';
 import { dataHora, nomeRede } from '@/ui/formato';
 import { GraficoLinha } from '@/ui/GraficoLinha';
-import { GraficosVelocidade } from '@/ui/GraficosVelocidade';
 import { ItemLista } from '@/ui/ItemLista';
-import { ListaVelocidade } from '@/ui/ListaVelocidade';
-import { Segmentado } from '@/ui/Segmentado';
 import { iconeSinal, qualidadeSinal } from '@/ui/qualidade';
+import { Segmentado } from '@/ui/Segmentado';
 import { Tela } from '@/ui/Tela';
 import { Texto } from '@/ui/Texto';
 
