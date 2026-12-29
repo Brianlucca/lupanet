@@ -1,9 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { addHistory, clearHistory, listHistory } from './history';
-import { MAX_HISTORY, MAX_ROUTER_SAMPLES } from './limits';
+import { MAX_HISTORY, MAX_ROUTER_SAMPLES, MAX_SERVICE_SAMPLES } from './limits';
 import { listRooms, removeRoom, saveRoom } from './rooms';
 import { getRouterTest, saveRouterSamples } from './router';
+import {
+  addServiceSamples,
+  clearServiceHistory,
+  getHiddenServices,
+  getServiceHistory,
+  showAllServices,
+  toggleHiddenService,
+} from './services';
 import { addSpeedTest, listSpeedTests, removeSpeedTest, renameSpeedTest } from './speed';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -65,4 +73,23 @@ test('nomeia um teste de velocidade depois de salvo', async () => {
   await renameSpeedTest(saved.id, '  Casa da Ana  ');
   expect((await listSpeedTests())[0].name).toBe('Casa da Ana');
   await removeSpeedTest(saved.id);
+});
+
+test('histórico dos serviços respeita o teto e apaga por serviço', async () => {
+  const antigas = Array.from({ length: MAX_SERVICE_SAMPLES }, (_, t) => ({ t, ms: 1 }));
+  await AsyncStorage.setItem('lupanet:services', JSON.stringify({ google: antigas }));
+  await addServiceSamples({ google: { t: 999, ms: null }, x: { t: 999, ms: 5 } });
+  const historico = await getServiceHistory();
+  expect(historico.google).toHaveLength(MAX_SERVICE_SAMPLES);
+  expect(historico.google.at(-1)).toEqual({ t: 999, ms: null });
+  await clearServiceHistory('google');
+  expect(Object.keys(await getServiceHistory())).toEqual(['x']);
+});
+
+test('escolhe quais serviços aparecem', async () => {
+  expect(await toggleHiddenService('x')).toEqual(['x']);
+  expect(await toggleHiddenService('x')).toEqual([]);
+  await toggleHiddenService('google');
+  await showAllServices();
+  expect(await getHiddenServices()).toEqual([]);
 });
