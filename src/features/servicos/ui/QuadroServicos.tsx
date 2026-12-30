@@ -31,26 +31,27 @@ function Item({ servico, amostra, testando, motivo }: Linha) {
   const tempo = estado && amostra!.ms !== null ? milissegundos(amostra!.ms) : '';
   const texto = testando ? 'Testando' : (estado?.palavra ?? motivo ?? 'Não testado');
   return (
-    <View className="w-1/3 p-1">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${servico.nome}: ${texto} ${tempo}. Ver detalhes`}
-        onPress={() => router.push({ pathname: '/servico/[id]', params: { id: servico.id } })}
-        className={`flex-1 items-center gap-1 rounded-botao border bg-fundo px-1 py-3 active:opacity-70 ${
-          estado ? molduras[estado.tom] : 'border-borda'
-        }`}>
-        <SeloServico servico={servico} />
-        <Texto className="text-center font-semibold" numberOfLines={2}>
-          {servico.nome}
-        </Texto>
-        {testando && <ActivityIndicator color={cores.primaria} />}
-        {estado && <Icone nome={estado.icone} cor={estado.tom} tamanho={18} />}
-        <Texto tipo="apoio" className={`text-center ${estado ? `font-semibold ${textoTom[estado.tom]}` : ''}`}>
-          {texto}
-        </Texto>
-        {!!tempo && <Texto tipo="apoio">{tempo}</Texto>}
-      </Pressable>
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${servico.nome}: ${texto} ${tempo}. Ver detalhes`}
+      onPress={() => router.push({ pathname: '/servico/[id]', params: { id: servico.id } })}
+      className={`min-h-16 flex-row items-center gap-3 rounded-botao border bg-fundo py-3 pl-3 pr-2 active:opacity-70 ${
+        estado && estado.tom !== 'bom' ? molduras[estado.tom] : 'border-borda'
+      }`}>
+      <SeloServico servico={servico} />
+      <View className="flex-1 gap-1">
+        <Texto className="font-semibold">{servico.nome}</Texto>
+        <View className="flex-row items-center gap-2">
+          {testando && <ActivityIndicator size="small" color={cores.primaria} />}
+          {estado && <Icone nome={estado.icone} cor={estado.tom} tamanho={18} />}
+          <Texto tipo="apoio" className={`flex-1 ${estado ? `font-semibold ${textoTom[estado.tom]}` : ''}`}>
+            {texto}
+            {!!tempo && <Texto tipo="apoio">{` · ${tempo}`}</Texto>}
+          </Texto>
+        </View>
+      </View>
+      <Icone nome="chevron-right" cor="primaria" />
+    </Pressable>
   );
 }
 
@@ -75,6 +76,8 @@ export function QuadroServicos() {
       <Texto tipo="secao" accessibilityRole="header">
         Serviços agora
       </Texto>
+      <Botao titulo={ocupado ? 'Testando...' : 'Atualizar'} aoTocar={atualizar} desativado={ocupado} />
+      {!!quando && <Texto tipo="apoio">{`Testado às ${horaMinuto(quando)}.`}</Texto>}
       {mudouRede && !ocupado && <Aviso texto="Você mudou de rede. Toque em Atualizar para testar de novo." />}
       {diagnostico && (
         <View
@@ -88,7 +91,13 @@ export function QuadroServicos() {
           </View>
         </View>
       )}
-      <View className="-m-1 flex-row flex-wrap">
+      {(mostraRoteador || visiveis.length > 0) && (
+        <View className="flex-row items-center gap-2" accessible>
+          <Icone nome="gesture-tap" cor="primaria" tamanho={20} />
+          <Texto className="flex-1">Toque em um serviço para ver os detalhes.</Texto>
+        </View>
+      )}
+      <View className="gap-2">
         {mostraRoteador && (
           <Item servico={ROTEADOR} amostra={roteador} testando={testandoRoteador} motivo={motivoRoteador} />
         )}
@@ -97,11 +106,8 @@ export function QuadroServicos() {
         ))}
       </View>
       {!visiveis.length && !mostraRoteador && <Texto tipo="apoio">Nenhum serviço escolhido.</Texto>}
-      <Botao titulo={ocupado ? 'Testando...' : 'Atualizar'} aoTocar={atualizar} desativado={ocupado} />
       <Botao titulo="Escolher serviços" variante="secundario" aoTocar={() => router.push('/servicos')} />
-      <Texto tipo="apoio">
-        {`${quando ? `Testado às ${horaMinuto(quando)}. ` : ''}Toque em um serviço para ver os detalhes. Vale para a sua rede agora; não indica queda geral.`}
-      </Texto>
+      <Texto tipo="apoio">Vale para a sua rede agora; não indica queda geral.</Texto>
     </View>
   );
 }
