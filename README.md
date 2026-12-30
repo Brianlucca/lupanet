@@ -10,7 +10,8 @@
 - Gráfico de canais, melhor canal e melhor banda
 - Interferência de outras redes, com recomendação
 - Teste por cômodo e melhor lugar para o roteador
-- Ping, jitter, perda de pacotes e DNS
+- Serviços agora: latência de sites populares, bancos e roteador, com diagnóstico e histórico
+- Ping, jitter, perda de pacotes e traceroute para qualquer site ou IP, e teste de DNS
 - Nota da rede, segurança e "minha internet aguenta?"
 - Testes de velocidade em sites à escolha, com histórico
 - Aparelhos na rede, QR Code do Wi-Fi e relatório em PDF
@@ -22,7 +23,7 @@ São 4 buscas de redes a cada 2 minutos, a localização precisa estar ligada, a
 
 ## Privacidade
 
-Sem conta. Histórico e medições ficam só no aparelho. Para avisar de versão nova, o app consulta a última release deste repositório no GitHub, sem enviar medições.
+Sem conta. Histórico e medições ficam só no aparelho. Ao abrir o app, e no botão Atualizar, o quadro Serviços agora faz um pedido HTTPS leve a cada site escolhido (Google, WhatsApp, Instagram, YouTube, Netflix, Facebook, X, TikTok, Telegram, Discord, Spotify, bancos brasileiros e gov.br) para medir a latência. O resultado vale só para a rede atual. Para avisar de versão nova, o app consulta a última release deste repositório no GitHub, sem enviar medições.
 
 ## Atualização
 
@@ -31,7 +32,7 @@ O app compara a própria versão com a tag da última release (`vX.Y.Z`) e baixa
 ## Estrutura
 
 - `src/app`: rotas (expo-router).
-- `src/features/<funcionalidade>`: velocidade, wifi, canais, nota, relatorio e atualizacao, cada uma com `hooks`, `lib`, `ui` ou `storage`.
+- `src/features/<funcionalidade>`: velocidade, wifi, canais, nota, relatorio, atualizacao, servicos e ping, cada uma com `hooks`, `lib`, `ui` ou `storage`.
 - `src/ui`, `src/lib`, `src/hooks`, `src/storage`, `src/types`: o que é compartilhado.
 - `modules/wifi`: módulo nativo Android.
 

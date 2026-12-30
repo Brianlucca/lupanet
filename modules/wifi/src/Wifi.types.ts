@@ -52,6 +52,12 @@ export interface PingResult {
   samplesMs: (number | null)[];
 }
 
+export interface TraceHop {
+  ip: string | null;
+  ms: number | null;
+  reached: boolean;
+}
+
 export interface DnsResult {
   server: string;
   ms: number | null;

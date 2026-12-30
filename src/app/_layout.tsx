@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { limparPdfs } from '@/features/relatorio/storage/pdfs';
+import { ServicosProvider } from '@/features/servicos/hooks/ServicosProvider';
 import { ScanProvider } from '@/features/wifi/hooks/ScanProvider';
 import { WifiProvider } from '@/features/wifi/hooks/WifiProvider';
 import { Abertura } from '@/ui/Abertura';
@@ -17,6 +18,8 @@ const titulos = {
   seguranca: 'Segurança',
   comodos: 'Cômodos',
   roteador: 'Lugar do roteador',
+  servicos: 'Escolher serviços',
+  'servico/[id]': 'Serviço',
   ping: 'Ping',
   dns: 'Teste de DNS',
   'velocidade/index': 'Velocidade',
@@ -47,16 +50,18 @@ export default function Raiz() {
   return (
     <ThemeProvider value={tema}>
       <WifiProvider>
-        <ScanProvider>
-          <Stack screenOptions={{ headerTitleStyle: { fontSize: 18 } }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Voltar' }} />
-            {Object.entries(titulos).map(([nome, titulo]) => (
-              <Stack.Screen key={nome} name={nome} options={{ title: titulo }} />
-            ))}
-          </Stack>
-          <StatusBar style="auto" />
-          <Abertura />
-        </ScanProvider>
+        <ServicosProvider>
+          <ScanProvider>
+            <Stack screenOptions={{ headerTitleStyle: { fontSize: 18 } }}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Voltar' }} />
+              {Object.entries(titulos).map(([nome, titulo]) => (
+                <Stack.Screen key={nome} name={nome} options={{ title: titulo }} />
+              ))}
+            </Stack>
+            <StatusBar style="auto" />
+            <Abertura />
+          </ScanProvider>
+        </ServicosProvider>
       </WifiProvider>
     </ThemeProvider>
   );
