@@ -18,6 +18,7 @@ const titulos = {
   seguranca: 'Segurança',
   comodos: 'Cômodos',
   roteador: 'Lugar do roteador',
+  'servicos-online': 'Serviços online',
   servicos: 'Escolher serviços',
   'servico/[id]': 'Serviço',
   ping: 'Ping',
