@@ -109,7 +109,7 @@ export default function TelaServico() {
       {servico ? (
         <Detalhe servico={servico} />
       ) : (
-        <Estado icone="help-circle-outline" titulo="Serviço não encontrado" frase="Volte ao Início e toque em um serviço." />
+        <Estado icone="help-circle-outline" titulo="Serviço não encontrado" frase="Volte a Serviços online e toque em um serviço." />
       )}
     </Tela>
   );
