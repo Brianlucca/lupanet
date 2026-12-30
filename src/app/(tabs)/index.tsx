@@ -6,7 +6,7 @@ import { useNota } from '@/features/nota/hooks/useNota';
 import { score } from '@/features/nota/lib/score';
 import { AnelNota } from '@/features/nota/ui/AnelNota';
 import { Dica } from '@/features/nota/ui/Dica';
-import { QuadroServicos } from '@/features/servicos/ui/QuadroServicos';
+import { AtalhoServicos } from '@/features/servicos/ui/AtalhoServicos';
 import { useScan } from '@/features/wifi/hooks/ScanProvider';
 import { useScanInicial } from '@/features/wifi/hooks/useScanInicial';
 import { useWifi } from '@/features/wifi/hooks/WifiProvider';
@@ -121,8 +121,8 @@ export default function Inicio() {
       <Requisitos>
         <Resumo />
       </Requisitos>
-      <QuadroServicos />
       {connection && <Atalhos />}
+      <AtalhoServicos />
     </Tela>
   );
 }
