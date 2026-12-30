@@ -13,7 +13,9 @@ import { Texto } from '@/ui/Texto';
 
 import { useServicos } from '../hooks/ServicosProvider';
 import { ROTEADOR, type Servico } from '../lib/catalog';
-import { diagnosticar, estadoDe, type Amostra } from '../lib/status';
+import { useDiagnostico } from '../hooks/useDiagnostico';
+import { estadoDe, type Amostra } from '../lib/status';
+import { ICONES_DIAGNOSTICO } from './diagnosticos';
 import { ESTADOS } from './estados';
 import { SeloServico } from './SeloServico';
 
@@ -35,7 +37,7 @@ function Item({ servico, amostra, testando, motivo }: Linha) {
       accessibilityRole="button"
       accessibilityLabel={`${servico.nome}: ${texto} ${tempo}. Ver detalhes`}
       onPress={() => router.push({ pathname: '/servico/[id]', params: { id: servico.id } })}
-      className={`min-h-16 flex-row items-center gap-3 rounded-botao border bg-fundo py-3 pl-3 pr-2 active:opacity-70 ${
+      className={`min-h-16 flex-row items-center gap-3 rounded-cartao border bg-superficie py-3 pl-3 pr-2 active:opacity-70 ${
         estado && estado.tom !== 'bom' ? molduras[estado.tom] : 'border-borda'
       }`}>
       <SeloServico servico={servico} />
@@ -56,58 +58,62 @@ function Item({ servico, amostra, testando, motivo }: Linha) {
 }
 
 const molduras = { bom: 'border-bom', medio: 'border-medio', ruim: 'border-ruim' };
-const iconesDiagnostico = { bom: 'check-circle', medio: 'alert', ruim: 'close-octagon' } as const;
 
 export function QuadroServicos() {
   const router = useRouter();
+  const cores = useCores();
   const { ocultos, visiveis, mostraRoteador, gateway, atual, testando, roteador, testandoRoteador, ocupado, mudouRede, atualizar } =
     useServicos();
+  const diagnostico = useDiagnostico();
   if (!ocultos) return <Esqueleto />;
 
-  const resultados = visiveis.flatMap((s) =>
-    atual[s.id] ? [{ nome: s.nome, estado: estadoDe(atual[s.id].ms) }] : [],
-  );
-  const diagnostico = ocupado || mudouRede ? null : diagnosticar(roteador ? estadoDe(roteador.ms, true) : null, resultados);
   const quando = Math.max(0, ...visiveis.map((s) => atual[s.id]?.t ?? 0), roteador?.t ?? 0);
   const motivoRoteador = !wifiDisponivel ? 'Só no app instalado' : !gateway ? 'Sem acesso ao Wi-Fi' : undefined;
+  const temItens = mostraRoteador || visiveis.length > 0;
 
   return (
-    <View className="gap-3 rounded-cartao border border-borda bg-superficie p-4">
-      <Texto tipo="secao" accessibilityRole="header">
-        Serviços agora
-      </Texto>
-      <Botao titulo={ocupado ? 'Testando...' : 'Atualizar'} aoTocar={atualizar} desativado={ocupado} />
-      {!!quando && <Texto tipo="apoio">{`Testado às ${horaMinuto(quando)}.`}</Texto>}
+    <>
+      {ocupado && (
+        <View className="min-h-16 flex-row items-center gap-3 rounded-cartao border-2 border-borda bg-superficie p-4" accessible>
+          <ActivityIndicator color={cores.primaria} />
+          <Texto className="flex-1 font-semibold">Testando os serviços...</Texto>
+        </View>
+      )}
       {mudouRede && !ocupado && <Aviso texto="Você mudou de rede. Toque em Atualizar para testar de novo." />}
       {diagnostico && (
         <View
-          className={`flex-row items-center gap-3 rounded-botao border-2 p-3 ${molduras[diagnostico.tom]}`}
+          className={`flex-row items-center gap-3 rounded-cartao border-2 bg-superficie p-4 ${molduras[diagnostico.tom]}`}
           accessible
           accessibilityLiveRegion="polite">
-          <Icone nome={iconesDiagnostico[diagnostico.tom]} cor={diagnostico.tom} tamanho={28} />
-          <View className="flex-1">
-            <Texto className="font-semibold">{diagnostico.titulo}</Texto>
+          <Icone nome={ICONES_DIAGNOSTICO[diagnostico.tom]} cor={diagnostico.tom} tamanho={32} />
+          <View className="flex-1 gap-1">
+            <Texto tipo="secao">{diagnostico.titulo}</Texto>
             <Texto tipo="apoio">{diagnostico.frase}</Texto>
           </View>
         </View>
       )}
-      {(mostraRoteador || visiveis.length > 0) && (
-        <View className="flex-row items-center gap-2" accessible>
-          <Icone nome="gesture-tap" cor="primaria" tamanho={20} />
-          <Texto className="flex-1">Toque em um serviço para ver os detalhes.</Texto>
-        </View>
-      )}
       <View className="gap-2">
-        {mostraRoteador && (
-          <Item servico={ROTEADOR} amostra={roteador} testando={testandoRoteador} motivo={motivoRoteador} />
-        )}
-        {visiveis.map((s) => (
-          <Item key={s.id} servico={s} amostra={atual[s.id] ?? null} testando={testando.includes(s.id)} />
-        ))}
+        <Botao titulo={ocupado ? 'Testando...' : 'Atualizar'} aoTocar={atualizar} desativado={ocupado} />
+        {!!quando && <Texto tipo="apoio" className="text-center">{`Testado às ${horaMinuto(quando)}.`}</Texto>}
       </View>
-      {!visiveis.length && !mostraRoteador && <Texto tipo="apoio">Nenhum serviço escolhido.</Texto>}
+      {temItens ? (
+        <View className="gap-3">
+          <View className="flex-row items-center gap-2" accessible>
+            <Icone nome="gesture-tap" cor="primaria" tamanho={20} />
+            <Texto className="flex-1">Toque em um serviço para ver os detalhes.</Texto>
+          </View>
+          {mostraRoteador && (
+            <Item servico={ROTEADOR} amostra={roteador} testando={testandoRoteador} motivo={motivoRoteador} />
+          )}
+          {visiveis.map((s) => (
+            <Item key={s.id} servico={s} amostra={atual[s.id] ?? null} testando={testando.includes(s.id)} />
+          ))}
+        </View>
+      ) : (
+        <Texto tipo="apoio">Nenhum serviço escolhido.</Texto>
+      )}
       <Botao titulo="Escolher serviços" variante="secundario" aoTocar={() => router.push('/servicos')} />
       <Texto tipo="apoio">Vale para a sua rede agora; não indica queda geral.</Texto>
-    </View>
+    </>
   );
 }

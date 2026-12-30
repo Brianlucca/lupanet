@@ -10,7 +10,7 @@
 - Gráfico de canais, melhor canal e melhor banda
 - Interferência de outras redes, com recomendação
 - Teste por cômodo e melhor lugar para o roteador
-- Serviços agora: latência de sites populares, bancos e roteador, com diagnóstico e histórico
+- Serviços online: latência de sites populares, bancos e roteador, com diagnóstico e histórico
 - Ping, jitter, perda de pacotes e traceroute para qualquer site ou IP, e teste de DNS
 - Nota da rede, segurança e "minha internet aguenta?"
 - Testes de velocidade em sites à escolha, com histórico
@@ -23,7 +23,7 @@ São 4 buscas de redes a cada 2 minutos, a localização precisa estar ligada, a
 
 ## Privacidade
 
-Sem conta. Histórico e medições ficam só no aparelho. Ao abrir o app, e no botão Atualizar, o quadro Serviços agora faz um pedido HTTPS leve a cada site escolhido (Google, WhatsApp, Instagram, YouTube, Netflix, Facebook, X, TikTok, Telegram, Discord, Spotify, bancos brasileiros e gov.br) para medir a latência. O resultado vale só para a rede atual. Para avisar de versão nova, o app consulta a última release deste repositório no GitHub, sem enviar medições.
+Sem conta. Histórico e medições ficam só no aparelho. Ao abrir o app, e no botão Atualizar de Serviços online, o app faz um pedido HTTPS leve a cada site escolhido (Google, WhatsApp, Instagram, YouTube, Netflix, Facebook, X, TikTok, Telegram, Discord, Spotify, bancos brasileiros e gov.br) para medir a latência. O resultado vale só para a rede atual. Para avisar de versão nova, o app consulta a última release deste repositório no GitHub, sem enviar medições.
 
 ## Atualização
 

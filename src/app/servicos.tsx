@@ -13,7 +13,7 @@ export default function Servicos() {
   const { ocultos, alternar, mostrarTodos } = useServicos();
   return (
     <Tela>
-      <Texto>Marque o que deve aparecer em Serviços agora. Toque em Atualizar no Início para testar os novos.</Texto>
+      <Texto>Marque o que deve aparecer em Serviços online. Toque em Atualizar naquela tela para testar os novos.</Texto>
       {!ocultos && <Esqueleto />}
       {ocultos &&
         TODOS.map((servico) => {
