@@ -23,7 +23,7 @@ export default function Sobre() {
           velocidade são de terceiros e seguem as próprias políticas.
         </Texto>
         <Texto>
-          Ao abrir, e quando você toca em Atualizar, o quadro Serviços agora acessa os sites escolhidos (Google, redes
+          Ao abrir, e quando você toca em Atualizar em Serviços online, o app acessa os sites escolhidos (Google, redes
           sociais, streaming, bancos e gov.br) só para medir o tempo de resposta. Cada site vê o seu endereço IP, como em
           qualquer visita; nenhum dado seu é enviado. O ping e o traceroute acessam o endereço que você digitar.
         </Texto>
